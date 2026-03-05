@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG-Inspired Glowing Garden</title>
+    <style>
+        :root {
+            --bg-dark: #070b14; /* Deep dark blue-black */
+            --flower-main: #cc91cc; /* Teal cyan */
+            --flower-glow: rgba(164, 233, 233, 0.6);
+            --stem-color: #1a6d7a;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            color: #fff;
+        }
+
+        /* Name Code: Glowing Text Effect */
+        .page-title {
+            text-align: center;
+            position: absolute;
+            top: 5vh;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+        }
+
+        .user-name {
+            font-size: 3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #fff;
+            margin: 0;
+            /* Layered text-shadow for a bold neon effect, similar to the bloom in image_1.png */
+            text-shadow: 0 0 10px var(--flower-main),
+                         0 0 20px var(--flower-main),
+                         0 0 30px var(--flower-main);
+            animation: text-pulse 2s infinite alternate;
+        }
+
+        .sub-text {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: rgba(255,255,255,0.7);
+            margin-top: 10px;
+        }
+
+        @keyframes text-pulse {
+            from { opacity: 0.8; }
+            to { opacity: 1; }
+        }
+
+        /* --- Garden Structure and Animation --- */
+        .garden {
+            position: relative;
+            width: 80vmin;
+            height: 60vmin;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        /* Reusable Swaying Container */
+        .swaying-plant {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: bottom center;
+            animation: sway 6s ease-in-out infinite alternate;
+        }
+
+        /* The Flower Bloom with heavy drop-shadow glow */
+        .bloom {
+            width: 50px;
+            height: 40px;
+            position: relative;
+            filter: drop-shadow(0 0 15px var(--flower-glow));
+            z-index: 5;
+        }
+
+        .petal {
+            position: absolute;
+            background: var(--flower-main);
+            width: 25px;
+            height: 35px;
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            left: 12.5px;
+            transform-origin: bottom center;
+        }
+
+        .p1 { transform: rotate(-35deg); }
+        .p2 { transform: rotate(0deg); }
+        .p3 { transform: rotate(35deg); }
+
+        .center-glow {
+            position: absolute;
+            width: 14px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            top: 22px;
+            left: 18px;
+            z-index: 10;
+        }
+
+        /* Stem with Gradient (based on image_2.png) */
+        .stem {
+            width: 3px;
+            background: linear-gradient(to top, #051a24, var(--stem-color));
+            border-radius: 2px;
+            margin-top: -5px;
+        }
+
+        /* --- Realistic Structural Leaves (based on image_2.png) --- */
+        .leaf {
+            position: absolute;
+            background: linear-gradient(to top, #08324a, var(--stem-color));
+            border-radius: 100% 0 100% 0; /* Creates an organic leaf shape */
+            width: 40px;
+            height: 100px;
+            z-index: 1;
+        }
+
+        /* Specific positions for three main stalks and background grass */
+        .plant-center { height: 160px; z-index: 4; }
+        .plant-center .stem { height: 160px; }
+
+        .plant-left { height: 140px; transform: rotate(-15deg); left: 10vmin; animation-delay: -1s; z-index: 3; }
+        .plant-left .stem { height: 140px; }
+
+        .plant-right { height: 130px; transform: rotate(18deg); right: 10vmin; animation-delay: -2s; z-index: 2; }
+        .plant-right .stem { height: 130px; }
+
+        /* Smooth Swaying Animation */
+        @keyframes sway {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3deg); }
+        }
+
+        /* Ground elements based on image_2.png */
+        .foliage {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 10;
+        }
+
+        .grass-blade {
+            width: 40px;
+            height: 120px;
+            border-left: 2px solid #08324a;
+            border-radius: 100% 0 0 0;
+            opacity: 0.5;
+            margin: 0 -10px;
+        }
+
+        /* Simple background stars */
+        .background-dots {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.2) 1px, transparent 1px);
+            background-size: 100px 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-title">
+        <h1 class="user-name">Liah</h1>
+        <div class="sub-text">Flowers for you!!!</div>
+    </div>
+
+    <div class="background-dots"></div>
+
+    <div class="garden">
+        
+        <div class="swaying-plant plant-left">
+            <div class="bloom">
+                <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+                <div class="center-glow"></div>
+            </div>
+            <div class="stem"></div>
+            <div class="leaf" style="bottom: 70px; left: -20px; transform: rotate(-30deg);"></div>
+            <div class="leaf" style="bottom: 40px; right: -25px; transform: rotate(20deg) scaleX(-1);"></div>
+        </div>
+
+        <div class="swaying-plant plant-center">
+            <div class="bloom">
+                <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+                <div class="center-glow"></div>
+            </div>
+            <div class="stem"></div>
+            <div class="leaf" style="bottom: 80px; left: -25px; transform: rotate(-35deg);"></div>
+            <div class="leaf" style="bottom: 50px; right: -30px; transform: rotate(25deg) scaleX(-1);"></div>
+        </div>
+
+        <div class="swaying-plant plant-right">
+            <div class="bloom">
+                <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+                <div class="center-glow"></div>
+            </div>
+            <div class="stem"></div>
+            <div class="leaf" style="bottom: 60px; left: -20px; transform: rotate(-25deg);"></div>
+            <div class="leaf" style="bottom: 30px; right: -25px; transform: rotate(20deg) scaleX(-1);"></div>
+        </div>
+
+        <div class="foliage">
+            <div class="grass-blade"></div>
+            <div class="grass-blade"></div>
+            <div class="grass-blade"></div>
+            <div class="grass-blade"></div>
+            <div class="grass-blade"></div>
+        </div>
+    </div>
+
+</body>
+</html>
